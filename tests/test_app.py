@@ -127,18 +127,26 @@ def test_stale_timestamp_rejected_400() -> None:
 
 # --- Event catalogue (the SDK floor is what keeps these typed) ---------------------
 
-SCHEDULED_SEND_EVENTS = {
+TYPED_EVENTS = {
     "email.sent": {"sent": {"recipient": "b@y.com", "timestamp": TIMESTAMP}},
     "email.scheduled": {"scheduled": {"scheduled_at": "2026-07-20T09:00:00+00:00", "batch_id": None}},
     "email.failed": {"failed": {"reason": "suppressed_at_dispatch", "timestamp": TIMESTAMP}},
+    "email.complained": {
+        "complaint": {
+            "recipient": "alice@example.com",
+            "timestamp": "2026-10-15T08:30:00.000Z",
+            "feedback_type": "abuse",
+            "provider": "yahoo.com",
+        }
+    },
 }
 
 
-@pytest.mark.parametrize("event_type", list(SCHEDULED_SEND_EVENTS))
-def test_scheduled_send_events_are_typed(event_type: str, capsys) -> None:
+@pytest.mark.parametrize("event_type", list(TYPED_EVENTS))
+def test_events_are_typed(event_type: str, capsys) -> None:
     # Fails against an SDK that predates these codes: parse_event degrades them to UnknownEvent
     # and the headline picks up the "[unrecognized type]" suffix.
-    body = _event(event_type, SCHEDULED_SEND_EVENTS[event_type])
+    body = _event(event_type, TYPED_EVENTS[event_type])
     assert _post(body, _sign(body)).status_code == 200
     logged = capsys.readouterr().out
     assert f"Event      : {event_type}" in logged

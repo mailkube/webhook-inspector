@@ -70,7 +70,7 @@ for months. So:
 - **The dependency floor is the lever.** `mailkube>=X` in `pyproject.toml` is what guarantees
   typed parsing; a floor left behind lets a fresh resolve install a version that silently
   degrades. Raise it in the same change that starts relying on a new event.
-- **Guard each new code with a test.** `tests/test_app.py::test_scheduled_send_events_are_typed`
+- **Guard each new code with a test.** `tests/test_app.py::test_events_are_typed`
   asserts the logged headline carries no `[unrecognized type]` suffix. Add the code there rather
   than trusting the floor.
 

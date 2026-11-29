@@ -462,15 +462,15 @@ wheels = [
 
 [[package]]
 name = "mailkube"
-version = "1.7.1"
+version = "1.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/81/2b/8ef9aee9c8cb5b26f3076211dc98e04be3dc5bc2c0616d8e50168371c141/mailkube-1.7.1.tar.gz", hash = "sha256:a4c14a0a5f88e97e4da9e0eba501d5c40e5a2569cd644b27b6628802b994cf1d", size = 38230, upload-time = "2026-10-26T08:41:59.416Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5f/f7/d5070cfdf82ab6dbb6b5cf83a6412724ee7d3c4764b60f7adb9a664290ed/mailkube-1.7.2.tar.gz", hash = "sha256:3dd2ac54178f8e92a858ff7a6da4e00773b709353908e25655cb38a59505261e", size = 38970, upload-time = "2026-11-29T17:54:21.935Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/49/d9/9ee7da99b117341b7bf933fc6bb43dd180c0a5742dfbfe77c3f5a43dfc07/mailkube-1.7.1-py3-none-any.whl", hash = "sha256:1c33be258d88fb6ee7d8482f863addbd59d85e80f7163fbee5e686517307508c", size = 47427, upload-time = "2026-10-26T08:41:58.204Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/3d/ea985316cf62e5bcac0a61d25f1e12b3a68780c5993de0a853d12062c802/mailkube-1.7.2-py3-none-any.whl", hash = "sha256:cd7a6e79c044ea5846c40f7970dc4bf591ae8b32893c8cee7e1dc310ca738fc3", size = 48206, upload-time = "2026-11-29T17:54:20.792Z" },
 ]
 
 [[package]]
@@ -1029,7 +1029,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.141.1" },
-    { name = "mailkube", specifier = ">=1.4.0" },
+    { name = "mailkube", specifier = ">=1.7.2" },
     { name = "pydantic", specifier = ">=2.7,<3" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.52.1" },
